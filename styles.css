@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+
+  background-image: url("granite-texture.jpg"); /* adjust extension if needed */
+  background-size: cover;       /* fill screen */
+  background-position: center;  /* center image */
+  background-repeat: no-repeat; /* prevent tiling */
+  background-attachment: fixed; /* subtle parallax feel */
+
+  min-height: 100vh;
+  padding: 40px;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  color: #3b2f2f;
+}
+
+.input-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+input {
+  padding: 12px;
+  width: 300px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  background: #ffcc00;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.lists {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+
+.list-container {
+  flex: 1;
+}
+
+.list-container h2 {
+  margin-bottom: 20px;
+  color: #3b2f2f;
+  text-align: center;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Sticky note style */
+li {
+  width: 180px;
+  min-height: 150px;
+  padding: 15px;
+  background: #fffa8b;
+  box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotate(-2deg);
+  transition: 0.2s ease;
+}
+
+li:hover {
+  transform: rotate(0deg) scale(1.05);
+  z-index: 2;
+}
+
+.task-text {
+  font-size: 1rem;
+  word-wrap: break-word;
+}
+
+.task-text.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Sticky note colors (random rotation effect applied via JS) */
+li:nth-child(2n) {
+  background: #ffb3ba;
+  transform: rotate(3deg);
+}
+
+li:nth-child(3n) {
+  background: #baffc9;
+  transform: rotate(-4deg);
+}
+
+li:nth-child(4n) {
+  background: #bae1ff;
+  transform: rotate(2deg);
+}
+
+li.completed-note {
+  opacity: 0.85;
+}
+
+/* Big marker cross line */
+li.completed-note::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -10%;
+  width: 120%;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  transform: rotate(-8deg);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* Optional second line for full cross-out look */
+li.completed-note::before {
+  content: "";
+  position: absolute;
+  top: 40%;
+  left: -10%;
+  width: 120%;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  transform: rotate(8deg);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.task-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.action-btn {
+  font-size: 0.7rem;
+  padding: 4px 6px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+
+.complete-btn {
+  background: #6ee7b7;
+}
+
+.archive-btn {
+  background: #fcd34d;
+}
+
+.delete-btn {
+  background: #f87171;
+}
